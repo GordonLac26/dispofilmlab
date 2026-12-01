@@ -91,3 +91,19 @@
 .camera-detail-copy .button{margin-top:10px}
 @media(max-width:900px){.store-product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.camera-detail-grid{grid-template-columns:1fr;gap:35px}.camera-detail-visual{min-height:430px}}
 @media(max-width:600px){.store-product-grid{grid-template-columns:1fr}.store-product-image{height:290px}.store-product-info{padding:18px 16px}.product-card-bottom{margin:0 16px}.camera-detail{padding:45px 22px 75px}.camera-detail-visual{min-height:330px}.camera-detail-visual .mini-camera-body{height:160px}.camera-detail-visual .mini-camera-lens{width:105px;height:105px}.camera-detail-visual .mini-camera-grip{height:100px}.camera-detail-copy h1{font-size:46px;letter-spacing:-3px}}
+
+
+/* Keep the sample camera detail view on the Store route so static hosting
+   does not need to resolve a separate HTML file. */
+.camera-detail-view {
+  display: none;
+}
+.camera-detail-mode .store-hero,
+.camera-detail-mode .store-intro-band,
+.camera-detail-mode .store-listings,
+.camera-detail-mode .store-note {
+  display: none;
+}
+.camera-detail-mode .camera-detail-view {
+  display: block;
+}
