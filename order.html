@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Build your dispofilmlab film developing order." />
+  <title>Start an order - dispofilmlab</title>
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .order-page{padding:62px clamp(22px,7vw,110px) 100px;max-width:1500px;margin:auto}
+    .order-heading{display:flex;justify-content:space-between;gap:35px;align-items:end;margin-bottom:42px}
+    .order-heading h1{font-size:clamp(48px,6vw,76px);letter-spacing:-5px;line-height:.96;margin:22px 0 14px}
+    .order-heading h1 em{font-family:Georgia,serif;font-weight:400;color:var(--red)}
+    .order-heading>p{max-width:390px;color:#666c64;font-size:13px;line-height:1.8}
+    .product-intro{display:grid;grid-template-columns:1fr 1fr;border:1px solid #c6c2b7;background:rgba(255,255,255,.28);margin-bottom:30px}
+    .product-photo{min-height:285px;background:#e5dfd2;display:grid;place-items:center;position:relative;overflow:hidden}
+    .product-photo:before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:#e8bd70;opacity:.65}
+    .film-canister{position:relative;z-index:1;width:100px;height:190px;border-radius:15px 15px 10px 10px;background:linear-gradient(90deg,#242b26,#596157 48%,#252b27);box-shadow:0 18px 25px #252b2733;transform:rotate(8deg)}
+    .film-canister:before{content:"";position:absolute;left:-5px;right:-5px;top:-13px;height:25px;border-radius:6px;background:#252b27;border:2px solid #8b8b78}
+    .film-canister:after{content:"35mm  •  FILM";position:absolute;left:0;right:0;top:75px;text-align:center;color:#e7e1d2;font:10px var(--mono);letter-spacing:1px}
+    .product-details{padding:36px;display:flex;flex-direction:column;justify-content:center}
+    .product-details h2{font-size:clamp(26px,3vw,38px);letter-spacing:-1.8px;margin:12px 0}
+    .product-details p{font-size:12px;line-height:1.8;color:#626760;max-width:490px}
+    .product-price{font:500 28px var(--mono);margin-top:16px}
+    .product-price small{font:9px var(--mono);color:#777b72;display:block;margin-top:5px}
+    .builder{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:24px;align-items:start}
+    .roll-list{display:grid;gap:16px}
+    .roll-card,.summary-card{border:1px solid #c6c2b7;background:rgba(255,255,255,.28)}
+    .roll-card{padding:26px}
+    .roll-top{display:flex;justify-content:space-between;align-items:center;gap:15px;padding-bottom:19px;border-bottom:1px solid #d1cdc2;margin-bottom:22px}
+    .roll-top h3{font-size:20px;margin:0;letter-spacing:-.6px}
+    .roll-number{font:10px var(--mono);color:#777b72;text-transform:uppercase;letter-spacing:1px}
+    .remove-roll{border:0;background:transparent;color:var(--red);font:10px var(--mono);text-transform:uppercase;cursor:pointer;padding:8px}
+    .field-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    .field{min-width:0}.field.full{grid-column:1/-1}
+    .field label,.field legend{display:block;font:10px var(--mono);text-transform:uppercase;letter-spacing:.8px;color:#656b63;margin-bottom:10px}
+    .field select,.field input[type=text]{width:100%;border:1px solid #c6c2b7;background:#f7f5ef;padding:13px 12px;border-radius:0;color:var(--ink);font:12px var(--mono);min-height:45px}
+    .choice-list{display:grid;gap:9px}
+    .choice{display:flex;align-items:flex-start;gap:10px;font-size:12px;line-height:1.5;color:#4f554e}
+    .choice input{accent-color:var(--red);margin-top:2px}
+    .choice strong{font-weight:700}
+    .field-note{font:9px/1.6 var(--mono);color:#81857c;margin-top:8px}
+    .add-roll{width:100%;border:1px dashed #9a9b8e;background:transparent;padding:18px;color:var(--ink);font:10px var(--mono);text-transform:uppercase;letter-spacing:1px;cursor:pointer}
+    .add-roll:hover{background:#e9e5dc}
+    .summary-card{padding:25px;position:sticky;top:20px}
+    .summary-card h2{font-size:22px;letter-spacing:-1px;margin:0 0 20px}
+    .summary-line{display:flex;justify-content:space-between;gap:15px;padding:11px 0;border-bottom:1px solid #d1cdc2;font:10px var(--mono);color:#626760}
+    .summary-line strong{color:var(--ink);font-weight:500;text-align:right}
+    .summary-total{display:flex;justify-content:space-between;align-items:center;padding:20px 0 17px;font:11px var(--mono);text-transform:uppercase}
+    .summary-total strong{font-size:24px;color:var(--ink)}
+    .summary-note{font:9px/1.7 var(--mono);color:#777b72;margin:0 0 18px}
+    .primary-action{display:block;width:100%;border:0;background:var(--red);color:white;padding:16px;text-align:center;font:10px var(--mono);text-transform:uppercase;letter-spacing:1px;cursor:pointer}
+    .primary-action:hover{filter:brightness(.92)}
+    .summary-card .text-link{display:block;text-align:center;margin-top:15px;font:10px var(--mono);text-transform:uppercase}
+    .order-result{display:none;margin-top:25px;border:1px solid #aab590;background:#e3e9c7;padding:25px}
+    .order-result.visible{display:block}
+    .order-result h2{font-size:22px;margin:0 0 8px}
+    .order-result p{font-size:12px;line-height:1.7;color:#596154}
+    .order-result textarea{width:100%;min-height:230px;padding:14px;border:1px solid #aab590;background:#f7f7ed;color:var(--ink);font:11px/1.7 var(--mono);resize:vertical}
+    .result-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:13px}
+    .result-actions a,.result-actions button{border:1px solid var(--ink);padding:12px 14px;background:transparent;color:var(--ink);font:9px var(--mono);text-transform:uppercase;text-decoration:none;cursor:pointer}
+    .result-actions .copy-button{background:var(--ink);color:white}
+    .order-help{margin-top:25px;padding:22px;background:#e9e5dc}
+    .order-help h3{font-size:16px;margin:0 0 8px}.order-help p{font-size:11px;line-height:1.7;color:#626760;margin:0}
+    @media(max-width:900px){.builder{grid-template-columns:1fr}.summary-card{position:static}.order-heading{align-items:flex-start;flex-direction:column;gap:10px}.product-intro{grid-template-columns:1fr 1fr}}
+    @media(max-width:600px){.order-page{padding:48px 20px 75px}.order-heading h1{font-size:53px;letter-spacing:-3px}.product-intro{grid-template-columns:1fr}.product-photo{min-height:210px}.product-details{padding:25px}.roll-card{padding:19px}.field-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.roll-top{align-items:flex-start}.summary-card{padding:20px}}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html#top" aria-label="dispofilmlab home"><span class="brand-mark" aria-hidden="true"></span>dispofilm<span>lab</span></a>
+    <nav aria-label="Main navigation">
+      <a href="index.html#pricing">Pricing</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="index.html#visit">Visit</a>
+      <a class="nav-cta" href="#order-builder">Build an order <span>↓</span></a>
+    </nav>
+  </header>
+
+  <main class="order-page" id="top">
+    <div class="order-heading">
+      <div>
+        <p class="eyebrow"><span></span> Simple, frame by frame</p>
+        <h1>Start your <em>order.</em></h1>
+      </div>
+      <p>Choose your film format and options for each roll. Add as many rolls as you need, then send us your order by email, text, or Instagram.</p>
+    </div>
+
+    <section class="product-intro" aria-labelledby="product-title">
+      <div class="product-photo" role="img" aria-label="Illustration of a roll of 35mm film"><div class="film-canister"></div></div>
+      <div class="product-details">
+        <p class="eyebrow"><span></span> Film developing</p>
+        <h2 id="product-title">35mm film developing</h2>
+        <p>Developing with high-resolution JPEG scans delivered digitally. Select TIFF scans, prints, and any other add-ons below. Available for 35mm, 120, and disposable cameras.</p>
+        <div class="product-price">$17 <small>Base developing price per roll · options added below</small></div>
+      </div>
+    </section>
+
+    <section id="order-builder" class="builder" aria-label="Order builder">
+      <div>
+        <div id="roll-list" class="roll-list"></div>
+        <button class="add-roll" id="add-roll" type="button">+ Add another roll</button>
+        <div class="order-result" id="order-result" aria-live="polite">
+          <h2>Your order is ready.</h2>
+          <p>Copy the message below, then send it to us using one of the contact options.</p>
+          <textarea id="order-message" readonly aria-label="Generated order message"></textarea>
+          <div class="result-actions">
+            <button type="button" class="copy-button" id="copy-order">Copy order text</button>
+            <a id="email-order" href="#">Email order ↗</a>
+            <a id="sms-order" href="#">Text order ↗</a>
+            <a href="https://www.instagram.com/dispofilmlab/" target="_blank" rel="noreferrer">Instagram ↗</a>
+          </div>
+        </div>
+        <div class="order-help">
+          <h3>Not sure which option to choose?</h3>
+          <p>Choose JPEG for standard digital scans. TIFF scans are available for +$3 per roll. For questions about your order, contact us before sending your film.</p>
+        </div>
+      </div>
+
+      <aside class="summary-card" aria-labelledby="summary-title">
+        <h2 id="summary-title">Order summary</h2>
+        <div id="summary-lines"></div>
+        <div class="summary-total"><span>Estimated total</span><strong id="summary-total">$17.00</strong></div>
+        <p class="summary-note">Prices are in CAD. Final total may change if the film or requested services differ from the selections above.</p>
+        <button class="primary-action" id="generate-order" type="button">Generate order message ↗</button>
+        <a class="text-link" href="index.html#pricing">View full pricing</a>
+      </aside>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand footer-brand" href="index.html#top"><span class="brand-mark" aria-hidden="true"></span>dispofilm<span>lab</span></a>
+    <p>Local film developing, handled with care.</p>
+    <div><a href="https://www.instagram.com/dispofilmlab/" target="_blank" rel="noreferrer">Instagram ↗</a><a href="mailto:dispofilmlab@gmail.com">Email ↗</a></div>
+  </footer>
+
+  <script>
+    const BASE_PRICE = 17;
+    const TIFF_PRICE = 3;
+    const RUSH_PRICE = 4;
+    const HALF_FRAME_PRICE = 5;
+    const SLEEVE_PRICE = 1;
+    const PRINT_24_PRICE = 10;
+    const PRINT_36_PRICE = 12;
+    const rolls = [];
+    let nextId = 1;
+
+    function newRoll() {
+      const roll = { id: nextId++, format: "35mm", tiff: false, prints: "none", rush: false, halfFrame: false, sleeving: false, expired: "none" };
+      rolls.push(roll);
+      render();
+    }
+    function money(value) { return "$" + value.toFixed(2); }
+    function rollPrice(roll) {
+      return BASE_PRICE + (roll.tiff ? TIFF_PRICE : 0) + (roll.rush ? RUSH_PRICE : 0) +
+        (roll.halfFrame && roll.format === "35mm" ? HALF_FRAME_PRICE : 0) +
+        (roll.sleeving ? SLEEVE_PRICE : 0) +
+        (roll.expired === "3to9" ? 2 : roll.expired === "10plus" ? 5 : 0) +
+        (roll.prints === "24" ? PRINT_24_PRICE : roll.prints === "36" ? PRINT_36_PRICE : 0);
+    }
+    function labelFormat(format) {
+      return format === "disposable" ? "Disposable camera" : format === "120" ? "120 film" : "35mm film";
+    }
+    function render() {
+      const list = document.getElementById("roll-list");
+      list.innerHTML = rolls.map((r, i) => `
+        <article class="roll-card" data-roll="${r.id}">
+          <div class="roll-top">
+            <div><span class="roll-number">Roll ${i + 1}</span><h3>Configure your film</h3></div>
+            ${rolls.length > 1 ? `<button class="remove-roll" type="button" data-remove="${r.id}">Remove roll ×</button>` : ""}
+          </div>
+          <div class="field-grid">
+            <div class="field">
+              <label for="format-${r.id}">Film format</label>
+              <select id="format-${r.id}" data-field="format" data-id="${r.id}">
+                <option value="35mm" ${r.format === "35mm" ? "selected" : ""}>35mm</option>
+                <option value="120" ${r.format === "120" ? "selected" : ""}>120</option>
+                <option value="disposable" ${r.format === "disposable" ? "selected" : ""}>Disposable camera</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="expired-${r.id}">Is the film expired?</label>
+              <select id="expired-${r.id}" data-field="expired" data-id="${r.id}">
+                <option value="none" ${r.expired === "none" ? "selected" : ""}>No / less than 3 years</option>
+                <option value="3to9" ${r.expired === "3to9" ? "selected" : ""}>3–9 years (+$2)</option>
+                <option value="10plus" ${r.expired === "10plus" ? "selected" : ""}>10+ years (+$5)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Scan format</label>
+              <div class="choice-list">
+                <label class="choice"><input type="radio" name="scan-${r.id}" data-field="tiff" data-id="${r.id}" value="false" ${!r.tiff ? "checked" : ""}> <span><strong>JPEG</strong> — included</span></label>
+                <label class="choice"><input type="radio" name="scan-${r.id}" data-field="tiff" data-id="${r.id}" value="true" ${r.tiff ? "checked" : ""}> <span><strong>TIFF</strong> — +$3 per roll</span></label>
+              </div>
+            </div>
+            <div class="field">
+              <label for="prints-${r.id}">Add prints</label>
+              <select id="prints-${r.id}" data-field="prints" data-id="${r.id}">
+                <option value="none" ${r.prints === "none" ? "selected" : ""}>No prints</option>
+                ${r.format === "disposable"
+                  ? `<option value="24" ${r.prints === "24" ? "selected" : ""}>Disposable print set (+$10)</option>`
+                  : `<option value="24" ${r.prints === "24" ? "selected" : ""}>24-frame print set (+$10)</option><option value="36" ${r.prints === "36" ? "selected" : ""}>36-frame print set (+$12)</option>`}
+              </select>
+            </div>
+            <div class="field full">
+              <label>Additional services</label>
+              <div class="choice-list">
+                <label class="choice"><input type="checkbox" data-field="rush" data-id="${r.id}" ${r.rush ? "checked" : ""}> <span><strong>Rush service (+$4)</strong> — ready within 2 days when available</span></label>
+                ${r.format === "35mm" ? `<label class="choice"><input type="checkbox" data-field="halfFrame" data-id="${r.id}" ${r.halfFrame ? "checked" : ""}> <span><strong>Half-frame (+$5)</strong> — for 35mm half-frame rolls</span></label>` : ""}
+                <label class="choice"><input type="checkbox" data-field="sleeving" data-id="${r.id}" ${r.sleeving ? "checked" : ""}> <span><strong>Negative cutting and sleeving (+$1)</strong></span></label>
+              </div>
+              <p class="field-note">Prices shown are per roll. Rush service is subject to availability.</p>
+            </div>
+          </div>
+        </article>`).join("");
+
+      list.querySelectorAll("[data-field]").forEach(el => {
+        el.addEventListener("change", () => {
+          const roll = rolls.find(item => item.id === Number(el.dataset.id));
+          if (!roll) return;
+          const field = el.dataset.field;
+          roll[field] = el.type === "checkbox" ? el.checked : el.type === "radio" ? el.value === "true" : el.value;
+          if (field === "format" && roll.format === "disposable" && roll.prints === "36") roll.prints = "none";
+          if (field === "format" && roll.format !== "35mm") roll.halfFrame = false;
+          render();
+        });
+      });
+      list.querySelectorAll("[data-remove]").forEach(el => el.addEventListener("click", () => {
+        const index = rolls.findIndex(item => item.id === Number(el.dataset.remove));
+        if (index >= 0) rolls.splice(index, 1);
+        render();
+      }));
+      renderSummary();
+    }
+    function renderSummary() {
+      const lines = document.getElementById("summary-lines");
+      const total = rolls.reduce((sum, roll) => sum + rollPrice(roll), 0);
+      lines.innerHTML = rolls.map((r, i) => `<div class="summary-line"><span>Roll ${i + 1} · ${labelFormat(r.format)}</span><strong>${money(rollPrice(r))}</strong></div>`).join("");
+      document.getElementById("summary-total").textContent = money(total);
+    }
+    function buildMessage() {
+      const total = rolls.reduce((sum, roll) => sum + rollPrice(roll), 0);
+      const lines = rolls.map((r, i) => {
+        const options = ["JPEG scans" + (r.tiff ? " + TIFF files (+$3)" : "")];
+        if (r.prints === "24") options.push(r.format === "disposable" ? "Disposable print set (+$10)" : "24-frame print set (+$10)");
+        if (r.prints === "36") options.push("36-frame print set (+$12)");
+        if (r.rush) options.push("Rush service (+$4; subject to availability)");
+        if (r.halfFrame && r.format === "35mm") options.push("Half-frame (+$5)");
+        if (r.sleeving) options.push("Negative cutting and sleeving (+$1)");
+        if (r.expired === "3to9") options.push("Expired film 3–9 years (+$2)");
+        if (r.expired === "10plus") options.push("Expired film 10+ years (+$5)");
+        return `Roll ${i + 1}: ${labelFormat(r.format)}\nOptions: ${options.join(", ")}\nRoll estimate: ${money(rollPrice(r))}`;
+      });
+      return "Hi dispofilmlab! I'd like to place a film developing order.\n\n" + lines.join("\n\n") +
+        "\n\nEstimated total: " + money(total) + " CAD\n\nName: \nPreferred drop-off / mail-in: \nAnything else you'd like us to know: ";
+    }
+
+    document.getElementById("add-roll").addEventListener("click", newRoll);
+    document.getElementById("generate-order").addEventListener("click", () => {
+      const message = buildMessage();
+      document.getElementById("order-message").value = message;
+      document.getElementById("email-order").href = "mailto:dispofilmlab@gmail.com?subject=" + encodeURIComponent("Film developing order") + "&body=" + encodeURIComponent(message);
+      document.getElementById("sms-order").href = "sms:+16478333249?&body=" + encodeURIComponent(message);
+      document.getElementById("order-result").classList.add("visible");
+      document.getElementById("order-result").scrollIntoView({behavior:"smooth",block:"start"});
+    });
+    document.getElementById("copy-order").addEventListener("click", async () => {
+      const area = document.getElementById("order-message");
+      try {
+        await navigator.clipboard.writeText(area.value);
+        document.getElementById("copy-order").textContent = "Copied!";
+      } catch (error) {
+        area.focus(); area.select(); document.execCommand("copy");
+        document.getElementById("copy-order").textContent = "Copied!";
+      }
+    });
+    newRoll();
+  </script>
+</body>
+</html>
