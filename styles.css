@@ -119,3 +119,9 @@
 .faq-item[open] summary:after{content:"−"}
 .faq-item p{max-width:760px;margin:0;padding:0 48px 24px 0;color:#626760;font-size:13px;line-height:1.8}
 @media(max-width:600px){.faq-item summary{font-size:14px;padding:20px 38px 20px 0}.faq-item p{font-size:12px;padding-right:10px}}
+
+
+/* Match service pricing typography to the PRINT FROM DIGITAL FILES section. */
+.services-strip .service-row strong{font-size:14px}
+.services-strip .service-row b{font-size:19px}
+.price-card .scan-formats{font:9px/1.6 var(--mono);min-height:0;margin-top:8px;color:#747872}
