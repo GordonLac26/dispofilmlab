@@ -298,11 +298,11 @@
       const customerEmail = document.getElementById("customer-email").value.trim();
       const customerPhone = document.getElementById("customer-phone").value.trim();
       const paymentMethod = document.getElementById("payment-method").value;
-      return "Hi dispofilmlab! I'd like to place a film developing order.\\n\\n" +
-        "Customer details\\nName: " + customerName + "\\nEmail: " + customerEmail +
-        "\\nPhone: " + customerPhone + "\\nPreferred payment: " + paymentMethod +
-        "\\n\\n" + lines.join("\\n\\n") +
-        "\\n\\nEstimated total: " + money(total) + " CAD\\n\\nPreferred drop-off / mail-in: \\nAnything else you'd like us to know: ";
+      return "Hi dispofilmlab! I'd like to place a film developing order.\n\n" +
+        "Customer details\nName: " + customerName + "\nEmail: " + customerEmail +
+        "\nPhone: " + customerPhone + "\nPreferred payment: " + paymentMethod +
+        "\n\n" + lines.join("\n\n") +
+        "\n\nEstimated total: " + money(total) + " CAD\n\nPreferred drop-off / mail-in: \nAnything else you'd like us to know: ";
     }
 
     document.getElementById("add-roll").addEventListener("click", newRoll);
