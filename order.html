@@ -157,7 +157,7 @@
     <section class="customer-info" aria-labelledby="customer-info-title">
       <div class="customer-info-head">
         <h2 id="customer-info-title">Your contact details</h2>
-        <p>STEP 1 · YOUR INFORMATION</p>
+        <p>YOUR INFORMATION</p>
       </div>
       <div class="customer-fields">
         <div class="customer-field">
@@ -374,6 +374,7 @@
     });
     document.getElementById("negative-frames").addEventListener("input", event => {
       negativeScanning.frames = event.target.value;
+      event.target.setCustomValidity("");
       renderSummary();
     });
 
@@ -392,6 +393,7 @@
       }
       if (negativeScanning.enabled) {
         const frameField = document.getElementById("negative-frames");
+        frameField.setCustomValidity("");
         if (!frameField.value || !frameField.checkValidity()) {
           frameField.setCustomValidity("Enter the number of frames to scan.");
           frameField.reportValidity();
@@ -403,7 +405,7 @@
       }
       const message = buildMessage();
       document.getElementById("order-message").value = message;
-      document.getElementById("email-order").href = "mailto:dispofilmlab@gmail.com?subject=" + encodeURIComponent("Film developing order") + "&body=" + encodeURIComponent(message);
+      document.getElementById("email-order").href = "mailto:dispofilmlab@gmail.com?subject=" + encodeURIComponent("Film service order") + "&body=" + encodeURIComponent(message);
       document.getElementById("sms-order").href = "sms:+16478333249?&body=" + encodeURIComponent(message);
       document.getElementById("order-result").classList.add("visible");
       document.getElementById("order-result").scrollIntoView({behavior:"smooth",block:"start"});
