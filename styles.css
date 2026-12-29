@@ -117,15 +117,15 @@ footer {
 }
 
 .site-header {
-  padding-inline: max(24px, calc((100vw - 1200px) / 2 + 24px));
+  padding-inline: max(24px, calc((100vw - 1440px) / 2 + 24px));
 }
 
 .hero,
 .queue,
 .section-pad,
 footer {
-  padding-left: max(24px, calc((100vw - 1200px) / 2 + 24px));
-  padding-right: max(24px, calc((100vw - 1200px) / 2 + 24px));
+  padding-left: max(24px, calc((100vw - 1440px) / 2 + 24px));
+  padding-right: max(24px, calc((100vw - 1440px) / 2 + 24px));
 }
 
 /* FAQ section */
