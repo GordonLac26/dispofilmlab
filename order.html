@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="styles.css" />
   <style>
     .order-page{padding:62px clamp(22px,7vw,110px) 100px;max-width:1500px;margin:auto}
-    .customer-info{border:1px solid #c6c2b7;background:rgba(255,255,255,.28);padding:20px 24px;margin-bottom:30px}
+    .customer-info{width:calc(100% - 354px);border:1px solid #c6c2b7;background:rgba(255,255,255,.28);padding:20px 24px;margin:0 0 30px}
     .customer-info-head{display:flex;justify-content:space-between;align-items:baseline;gap:15px;margin-bottom:14px}
     .customer-info-head h2{font-size:21px;letter-spacing:-.8px;margin:0}
     .customer-info-head p{font:9px var(--mono);color:#777b72;margin:0}
@@ -22,7 +22,7 @@
     .customer-field input,.customer-field select{width:100%;border:1px solid #c6c2b7;background:#f7f5ef;padding:10px 12px;border-radius:0;color:var(--ink);font:12px var(--mono);min-height:42px}
     .customer-field.full{grid-column:1/-1}
     .customer-info .required-note{font:9px var(--mono);color:#81857c;margin:12px 0 0}
-    @media(max-width:900px){.customer-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:900px){.customer-info{width:100%}.customer-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
     .order-heading{display:flex;justify-content:space-between;gap:35px;align-items:end;margin-bottom:42px}
     .order-heading h1{font-size:clamp(48px,6vw,76px);letter-spacing:-5px;line-height:.96;margin:22px 0 14px}
     .order-heading h1 em{font-family:Georgia,serif;font-weight:400;color:var(--red)}
