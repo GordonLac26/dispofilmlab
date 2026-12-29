@@ -56,6 +56,17 @@
     .field-note{font:9px/1.6 var(--mono);color:#81857c;margin-top:8px}
     .add-roll{width:100%;border:1px dashed #9a9b8e;background:transparent;padding:18px;color:var(--ink);font:10px var(--mono);text-transform:uppercase;letter-spacing:1px;cursor:pointer}
     .add-roll:hover{background:#e9e5dc}
+    .extra-service{border:1px solid #c6c2b7;background:rgba(255,255,255,.28);padding:25px;margin-top:18px}
+    .extra-service-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+    .extra-service-head h2{font-size:22px;letter-spacing:-.8px;margin:8px 0}
+    .extra-service-head p:not(.eyebrow){font-size:12px;line-height:1.7;color:#626760;max-width:520px;margin:0}
+    .service-toggle{display:flex;align-items:center;gap:9px;white-space:nowrap;font:10px var(--mono);text-transform:uppercase;letter-spacing:.7px;cursor:pointer}
+    .service-toggle input{accent-color:var(--red)}
+    .negative-scan-options{margin-top:22px;padding-top:20px;border-top:1px solid #d1cdc2}
+    .negative-scan-options[hidden]{display:none}
+    .negative-scan-options input{width:100%;border:1px solid #c6c2b7;background:#f7f5ef;padding:13px 12px;border-radius:0;color:var(--ink);font:12px var(--mono);min-height:45px}
+    @media(max-width:600px){.extra-service{padding:20px}.extra-service-head{flex-direction:column}.service-toggle{white-space:normal}}
+
     .summary-card{padding:25px;position:sticky;top:20px}
     .summary-card h2{font-size:22px;letter-spacing:-1px;margin:0 0 20px}
     .summary-line{display:flex;justify-content:space-between;gap:15px;padding:11px 0;border-bottom:1px solid #d1cdc2;font:10px var(--mono);color:#626760}
@@ -110,6 +121,39 @@
       </div>
     </section>
 
+
+    <section id="order-builder" class="builder" aria-label="Order builder">
+      <div>
+        <div id="roll-list" class="roll-list"></div>
+        <button class="add-roll" id="add-roll" type="button">+ Add another roll</button>
+
+        <section class="extra-service" aria-labelledby="negative-scan-title">
+          <div class="extra-service-head">
+            <div>
+              <p class="eyebrow"><span></span> Optional service</p>
+              <h2 id="negative-scan-title">Scan already-developed negatives</h2>
+              <p>Bring in negatives that have already been developed elsewhere. Choose how they are prepared and enter the number of frames.</p>
+            </div>
+            <label class="service-toggle"><input id="add-negative-scanning" type="checkbox" /> <span>Add scanning</span></label>
+          </div>
+          <div id="negative-scan-options" class="negative-scan-options" hidden>
+            <div class="field-grid">
+              <div class="field">
+                <label for="negative-condition">Negative condition</label>
+                <select id="negative-condition">
+                  <option value="uncut">Uncut negatives — $0.35/frame</option>
+                  <option value="cut">Cut or sleeved negatives — $0.60/frame</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="negative-frames">Number of frames</label>
+                <input id="negative-frames" type="number" min="1" step="1" placeholder="e.g. 36" />
+              </div>
+            </div>
+            <p class="field-note" id="negative-scan-rate">Scanning rate: $0.35 per frame.</p>
+          </div>
+        </section>
+
     <section class="customer-info" aria-labelledby="customer-info-title">
       <div class="customer-info-head">
         <h2 id="customer-info-title">Your contact details</h2>
@@ -139,10 +183,6 @@
       <p class="required-note">Your details will be included in the order message so we can contact you about your order.</p>
     </section>
 
-    <section id="order-builder" class="builder" aria-label="Order builder">
-      <div>
-        <div id="roll-list" class="roll-list"></div>
-        <button class="add-roll" id="add-roll" type="button">+ Add another roll</button>
         <div class="order-result" id="order-result" aria-live="polite">
           <h2>Your order is ready.</h2>
           <p>Copy the message below, then send it to us using one of the contact options.</p>
@@ -183,6 +223,9 @@
     const RUSH_PRICE = 4;
     const HALF_FRAME_PRICE = 5;
     const SLEEVE_PRICE = 1;
+    const NEGATIVE_SCAN_UNCUT_RATE = 0.35;
+    const NEGATIVE_SCAN_CUT_RATE = 0.60;
+    const negativeScanning = { enabled: false, condition: "uncut", frames: "" };
     const PRINT_24_PRICE = 10;
     const PRINT_36_PRICE = 12;
     const rolls = [];
@@ -277,12 +320,22 @@
     }
     function renderSummary() {
       const lines = document.getElementById("summary-lines");
-      const total = rolls.reduce((sum, roll) => sum + rollPrice(roll), 0);
-      lines.innerHTML = rolls.map((r, i) => `<div class="summary-line"><span>Roll ${i + 1} · ${labelFormat(r.format)}</span><strong>${money(rollPrice(r))}</strong></div>`).join("");
+      const rollTotal = rolls.reduce((sum, roll) => sum + rollPrice(roll), 0);
+      const scanTotal = negativeScanPrice();
+      const total = rollTotal + scanTotal;
+      lines.innerHTML = rolls.map((r, i) => `<div class="summary-line"><span>Roll ${i + 1} · ${labelFormat(r.format)}</span><strong>${money(rollPrice(r))}</strong></div>`).join("") +
+        (negativeScanning.enabled && Number(negativeScanning.frames) > 0 ? `<div class="summary-line"><span>Already-developed negative scanning · ${negativeScanning.frames} frames</span><strong>${money(scanTotal)}</strong></div>` : "");
       document.getElementById("summary-total").textContent = money(total);
     }
+    function negativeScanRate() {
+      return negativeScanning.condition === "cut" ? NEGATIVE_SCAN_CUT_RATE : NEGATIVE_SCAN_UNCUT_RATE;
+    }
+    function negativeScanPrice() {
+      return negativeScanning.enabled && Number(negativeScanning.frames) > 0
+        ? Number(negativeScanning.frames) * negativeScanRate() : 0;
+    }
     function buildMessage() {
-      const total = rolls.reduce((sum, roll) => sum + rollPrice(roll), 0);
+      const total = rolls.reduce((sum, roll) => sum + rollPrice(roll), 0) + negativeScanPrice();
       const lines = rolls.map((r, i) => {
         const options = ["JPEG scans" + (r.tiff ? " + TIFF files (+$3)" : "")];
         if (r.prints === "24") options.push(r.format === "disposable" ? "Disposable print set (+$10)" : "24-frame print set (+$10)");
@@ -298,12 +351,31 @@
       const customerEmail = document.getElementById("customer-email").value.trim();
       const customerPhone = document.getElementById("customer-phone").value.trim();
       const paymentMethod = document.getElementById("payment-method").value;
-      return "Hi dispofilmlab! I'd like to place a film developing order.\n\n" +
+      if (negativeScanning.enabled) {
+        const conditionLabel = negativeScanning.condition === "cut" ? "Cut or sleeved negatives" : "Uncut negatives";
+        lines.push(`Already-developed negative scanning: ${conditionLabel}, ${negativeScanning.frames} frames at ${money(negativeScanRate())}/frame — ${money(negativeScanPrice())}`);
+      }
+      return "Hi dispofilmlab! I'd like to place a film service order.\n\n" +
         "Customer details\nName: " + customerName + "\nEmail: " + customerEmail +
         "\nPhone: " + customerPhone + "\nPreferred payment: " + paymentMethod +
         "\n\n" + lines.join("\n\n") +
         "\n\nEstimated total: " + money(total) + " CAD\n\nPreferred drop-off / mail-in: \nAnything else you'd like us to know: ";
     }
+
+    document.getElementById("add-negative-scanning").addEventListener("change", event => {
+      negativeScanning.enabled = event.target.checked;
+      document.getElementById("negative-scan-options").hidden = !negativeScanning.enabled;
+      renderSummary();
+    });
+    document.getElementById("negative-condition").addEventListener("change", event => {
+      negativeScanning.condition = event.target.value;
+      document.getElementById("negative-scan-rate").textContent = "Scanning rate: " + money(negativeScanRate()) + " per frame.";
+      renderSummary();
+    });
+    document.getElementById("negative-frames").addEventListener("input", event => {
+      negativeScanning.frames = event.target.value;
+      renderSummary();
+    });
 
     document.getElementById("add-roll").addEventListener("click", newRoll);
     document.getElementById("generate-order").addEventListener("click", () => {
@@ -317,6 +389,17 @@
           customerForm.scrollIntoView({behavior:"smooth",block:"center"});
           return;
         }
+      }
+      if (negativeScanning.enabled) {
+        const frameField = document.getElementById("negative-frames");
+        if (!frameField.value || !frameField.checkValidity()) {
+          frameField.setCustomValidity("Enter the number of frames to scan.");
+          frameField.reportValidity();
+          frameField.focus();
+          document.querySelector(".extra-service").scrollIntoView({behavior:"smooth",block:"center"});
+          return;
+        }
+        frameField.setCustomValidity("");
       }
       const message = buildMessage();
       document.getElementById("order-message").value = message;
