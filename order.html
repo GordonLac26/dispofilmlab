@@ -12,6 +12,16 @@
   <link rel="stylesheet" href="styles.css" />
   <style>
     .order-page{padding:62px clamp(22px,7vw,110px) 100px;max-width:1500px;margin:auto}
+    .customer-info{border:1px solid #c6c2b7;background:rgba(255,255,255,.28);padding:25px 28px;margin-bottom:38px}
+    .customer-info-head{display:flex;justify-content:space-between;align-items:baseline;gap:15px;margin-bottom:20px}
+    .customer-info-head h2{font-size:21px;letter-spacing:-.8px;margin:0}
+    .customer-info-head p{font:9px var(--mono);color:#777b72;margin:0}
+    .customer-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px}
+    .customer-field{min-width:0}
+    .customer-field label{display:block;font:10px var(--mono);text-transform:uppercase;letter-spacing:.8px;color:#656b63;margin-bottom:9px}
+    .customer-field input,.customer-field select{width:100%;border:1px solid #c6c2b7;background:#f7f5ef;padding:13px 12px;border-radius:0;color:var(--ink);font:12px var(--mono);min-height:45px}
+    .customer-field.full{grid-column:1/-1}
+    .customer-info .required-note{font:9px var(--mono);color:#81857c;margin:16px 0 0}
     .order-heading{display:flex;justify-content:space-between;gap:35px;align-items:end;margin-bottom:42px}
     .order-heading h1{font-size:clamp(48px,6vw,76px);letter-spacing:-5px;line-height:.96;margin:22px 0 14px}
     .order-heading h1 em{font-family:Georgia,serif;font-weight:400;color:var(--red)}
@@ -67,7 +77,7 @@
     .order-help{margin-top:25px;padding:22px;background:#e9e5dc}
     .order-help h3{font-size:16px;margin:0 0 8px}.order-help p{font-size:11px;line-height:1.7;color:#626760;margin:0}
     @media(max-width:900px){.builder{grid-template-columns:1fr}.summary-card{position:static}.order-heading{align-items:flex-start;flex-direction:column;gap:10px}.product-intro{grid-template-columns:1fr 1fr}}
-    @media(max-width:600px){.order-page{padding:48px 20px 75px}.order-heading h1{font-size:53px;letter-spacing:-3px}.product-intro{grid-template-columns:1fr}.product-photo{min-height:210px}.product-details{padding:25px}.roll-card{padding:19px}.field-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.roll-top{align-items:flex-start}.summary-card{padding:20px}}
+    @media(max-width:600px){.customer-fields{grid-template-columns:1fr}.customer-field.full{grid-column:auto}.customer-info{padding:20px}.customer-info-head{align-items:flex-start;flex-direction:column;gap:6px}.order-page{padding:48px 20px 75px}.order-heading h1{font-size:53px;letter-spacing:-3px}.product-intro{grid-template-columns:1fr}.product-photo{min-height:210px}.product-details{padding:25px}.roll-card{padding:19px}.field-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.roll-top{align-items:flex-start}.summary-card{padding:20px}}
   </style>
 </head>
 <body>
@@ -82,6 +92,35 @@
   </header>
 
   <main class="order-page" id="top">
+    <section class="customer-info" aria-labelledby="customer-info-title">
+      <div class="customer-info-head">
+        <h2 id="customer-info-title">Your contact details</h2>
+        <p>STEP 1 · YOUR INFORMATION</p>
+      </div>
+      <div class="customer-fields">
+        <div class="customer-field">
+          <label for="customer-name">Name *</label>
+          <input id="customer-name" name="name" type="text" autocomplete="name" placeholder="Your full name" required />
+        </div>
+        <div class="customer-field">
+          <label for="customer-email">Email *</label>
+          <input id="customer-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+        </div>
+        <div class="customer-field">
+          <label for="customer-phone">Phone number *</label>
+          <input id="customer-phone" name="phone" type="tel" autocomplete="tel" placeholder="(000) 000-0000" required />
+        </div>
+        <div class="customer-field">
+          <label for="payment-method">Preferred payment *</label>
+          <select id="payment-method" name="payment" required>
+            <option value="Cash">Cash</option>
+            <option value="E-transfer">E-transfer</option>
+          </select>
+        </div>
+      </div>
+      <p class="required-note">Your details will be included in the order message so we can contact you about your order.</p>
+    </section>
+
     <div class="order-heading">
       <div>
         <p class="eyebrow"><span></span> Simple, frame by frame</p>
@@ -255,12 +294,30 @@
         if (r.expired === "10plus") options.push("Expired film 10+ years (+$5)");
         return `Roll ${i + 1}: ${labelFormat(r.format)}\nOptions: ${options.join(", ")}\nRoll estimate: ${money(rollPrice(r))}`;
       });
-      return "Hi dispofilmlab! I'd like to place a film developing order.\n\n" + lines.join("\n\n") +
-        "\n\nEstimated total: " + money(total) + " CAD\n\nName: \nPreferred drop-off / mail-in: \nAnything else you'd like us to know: ";
+      const customerName = document.getElementById("customer-name").value.trim();
+      const customerEmail = document.getElementById("customer-email").value.trim();
+      const customerPhone = document.getElementById("customer-phone").value.trim();
+      const paymentMethod = document.getElementById("payment-method").value;
+      return "Hi dispofilmlab! I'd like to place a film developing order.\\n\\n" +
+        "Customer details\\nName: " + customerName + "\\nEmail: " + customerEmail +
+        "\\nPhone: " + customerPhone + "\\nPreferred payment: " + paymentMethod +
+        "\\n\\n" + lines.join("\\n\\n") +
+        "\\n\\nEstimated total: " + money(total) + " CAD\\n\\nPreferred drop-off / mail-in: \\nAnything else you'd like us to know: ";
     }
 
     document.getElementById("add-roll").addEventListener("click", newRoll);
     document.getElementById("generate-order").addEventListener("click", () => {
+      const customerForm = document.querySelector(".customer-info");
+      const requiredFields = ["customer-name", "customer-email", "customer-phone"];
+      for (const id of requiredFields) {
+        const field = document.getElementById(id);
+        if (!field.value.trim() || !field.checkValidity()) {
+          field.reportValidity();
+          field.focus();
+          customerForm.scrollIntoView({behavior:"smooth",block:"center"});
+          return;
+        }
+      }
       const message = buildMessage();
       document.getElementById("order-message").value = message;
       document.getElementById("email-order").href = "mailto:dispofilmlab@gmail.com?subject=" + encodeURIComponent("Film developing order") + "&body=" + encodeURIComponent(message);
