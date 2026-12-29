@@ -109,12 +109,23 @@
 }
 
 
-/* Global 1200px page width */
+/* Keep content within a centered 1200px layout while backgrounds span full width. */
 .site-header,
-main,
 footer {
-  width: min(100%, 1200px);
-  margin-inline: auto;
+  width: 100%;
+  margin-inline: 0;
+}
+
+.site-header {
+  padding-inline: max(24px, calc((100vw - 1200px) / 2 + 24px));
+}
+
+.hero,
+.queue,
+.section-pad,
+footer {
+  padding-left: max(24px, calc((100vw - 1200px) / 2 + 24px));
+  padding-right: max(24px, calc((100vw - 1200px) / 2 + 24px));
 }
 
 /* FAQ section */
