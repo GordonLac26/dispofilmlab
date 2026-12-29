@@ -412,7 +412,12 @@
       const message = buildMessage();
       document.getElementById("order-message").value = message;
       document.getElementById("email-order").href = "mailto:dispofilmlab@gmail.com?subject=" + encodeURIComponent("Film service order") + "&body=" + encodeURIComponent(message);
-      document.getElementById("sms-order").href = "sms:+16478333249?&body=" + encodeURIComponent(message);
+      // Open the customer's default texting app with the order pre-filled.
+      // iOS uses &body= while Android commonly uses ?body=.
+      const isAppleMobile = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+        (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      const smsSeparator = isAppleMobile ? "&body=" : "?body=";
+      document.getElementById("sms-order").href = "sms:+16478333249" + smsSeparator + encodeURIComponent(message);
       document.getElementById("order-result").classList.add("visible");
       document.getElementById("order-result").scrollIntoView({behavior:"smooth",block:"start"});
     });
