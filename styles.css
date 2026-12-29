@@ -109,6 +109,14 @@
 }
 
 
+/* Global 1200px page width */
+.site-header,
+main,
+footer {
+  width: min(100%, 1200px);
+  margin-inline: auto;
+}
+
 /* FAQ section */
 .faq-section{background:#e9e5dc}
 .faq-list{max-width:900px;margin:0 auto;border-top:1px solid #c6c2b7}
