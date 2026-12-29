@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="styles.css" />
   <style>
     .order-page{padding:62px clamp(22px,7vw,110px) 100px;max-width:1500px;margin:auto}
-    .customer-info{width:calc(100% - 354px);border:1px solid #c6c2b7;background:rgba(255,255,255,.28);padding:20px 24px;margin:0 0 30px}
+    .customer-info{width:100%;border:1px solid #c6c2b7;background:rgba(255,255,255,.28);padding:20px 24px;margin:18px 0 25px}
     .customer-info-head{display:flex;justify-content:space-between;align-items:baseline;gap:15px;margin-bottom:14px}
     .customer-info-head h2{font-size:21px;letter-spacing:-.8px;margin:0}
     .customer-info-head p{font:9px var(--mono);color:#777b72;margin:0}
@@ -22,7 +22,7 @@
     .customer-field input,.customer-field select{width:100%;border:1px solid #c6c2b7;background:#f7f5ef;padding:10px 12px;border-radius:0;color:var(--ink);font:12px var(--mono);min-height:42px}
     .customer-field.full{grid-column:1/-1}
     .customer-info .required-note{font:9px var(--mono);color:#81857c;margin:12px 0 0}
-    @media(max-width:900px){.customer-info{width:100%}.customer-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:900px){.customer-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
     .order-heading{display:flex;justify-content:space-between;gap:35px;align-items:end;margin-bottom:42px}
     .order-heading h1{font-size:clamp(48px,6vw,76px);letter-spacing:-5px;line-height:.96;margin:22px 0 14px}
     .order-heading h1 em{font-family:Georgia,serif;font-weight:400;color:var(--red)}
@@ -156,39 +156,12 @@
         </section>
 
 
-        <div class="order-result" id="order-result" aria-live="polite">
-          <h2>Your order is ready.</h2>
-          <p>Copy the message below, then send it to us using one of the contact options.</p>
-          <textarea id="order-message" readonly aria-label="Generated order message"></textarea>
-          <div class="result-actions">
-            <button type="button" class="copy-button" id="copy-order">Copy order text</button>
-            <a id="email-order" href="#">Email order ↗</a>
-            <a id="sms-order" href="#">Text order ↗</a>
-            <a href="https://www.instagram.com/dispofilmlab/" target="_blank" rel="noreferrer">Instagram ↗</a>
-          </div>
-        </div>
-        <div class="order-help">
-          <h3>Not sure which option to choose?</h3>
-          <p>Choose JPEG for standard digital scans. TIFF scans are available for +$3 per roll. For questions about your order, contact us before sending your film.</p>
-        </div>
-      </div>
-
-      <aside class="summary-card" aria-labelledby="summary-title">
-        <h2 id="summary-title">Order summary</h2>
-        <div id="summary-lines"></div>
-        <div class="summary-total"><span>Estimated total</span><strong id="summary-total">$17.00</strong></div>
-        <p class="summary-note">Prices are in CAD. Final total may change if the film or requested services differ from the selections above.</p>
-        <button class="primary-action" id="generate-order" type="button">Generate order message ↗</button>
-        <a class="text-link" href="index.html#pricing">View full pricing</a>
-      </aside>
-    </section>
-
-    <section class="customer-info" aria-labelledby="customer-info-title">
-      <div class="customer-info-head">
+        <section class="customer-info" aria-labelledby="customer-info-title">
+          <div class="customer-info-head">
         <h2 id="customer-info-title">Your contact details</h2>
         <p>YOUR INFORMATION</p>
       </div>
-      <div class="customer-fields">
+          <div class="customer-fields">
         <div class="customer-field">
           <label for="customer-name">Name *</label>
           <input id="customer-name" name="name" type="text" autocomplete="name" placeholder="Your full name" required />
@@ -209,8 +182,34 @@
           </select>
         </div>
       </div>
-      <p class="required-note">Your details will be included in the order message so we can contact you about your order.</p>
+          <p class="required-note">Your details will be included in the order message so we can contact you about your order.</p>
+        </section>
+
+        <div class="order-result" id="order-result" aria-live="polite">
+          <h2>Your order is ready.</h2>
+          <p>Copy the message below, then send it to us using one of the contact options.</p>
+          <textarea id="order-message" readonly aria-label="Generated order message"></textarea>
+          <div class="result-actions">
+            <button type="button" class="copy-button" id="copy-order">Copy order text</button>
+            <a id="email-order" href="#">Email order ↗</a>
+            <a id="sms-order" href="#">Text order ↗</a>
+            <a href="https://www.instagram.com/dispofilmlab/" target="_blank" rel="noreferrer">Instagram ↗</a>
+          </div>
+        </div>
+
+      </div>
+
+      <aside class="summary-card" aria-labelledby="summary-title">
+        <h2 id="summary-title">Order summary</h2>
+        <div id="summary-lines"></div>
+        <div class="summary-total"><span>Estimated total</span><strong id="summary-total">$17.00</strong></div>
+        <p class="summary-note">Prices are in CAD. Final total may change if the film or requested services differ from the selections above.</p>
+        <button class="primary-action" id="generate-order" type="button">Generate order message ↗</button>
+        <a class="text-link" href="index.html#pricing">View full pricing</a>
+      </aside>
     </section>
+
+
 
   </main>
 
