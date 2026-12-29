@@ -231,7 +231,7 @@
     let nextId = 1;
 
     function newRoll() {
-      const roll = { id: nextId++, format: "35mm", tiff: false, prints: "none", rush: false, halfFrame: false, sleeving: false, expired: "none" };
+      const roll = { id: nextId++, format: "35mm", filmType: "C-41", tiff: false, prints: "none", rush: false, halfFrame: false, sleeving: false, expired: "none" };
       rolls.push(roll);
       render();
     }
@@ -261,6 +261,13 @@
                 <option value="35mm" ${r.format === "35mm" ? "selected" : ""}>35mm</option>
                 <option value="120" ${r.format === "120" ? "selected" : ""}>120</option>
                 <option value="disposable" ${r.format === "disposable" ? "selected" : ""}>Disposable camera</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="film-type-${r.id}">Film type</label>
+              <select id="film-type-${r.id}" data-field="filmType" data-id="${r.id}">
+                <option value="C-41" ${r.filmType === "C-41" ? "selected" : ""}>C-41 (Colour)</option>
+                <option value="B&W" ${r.filmType === "B&W" ? "selected" : ""}>B&amp;W</option>
               </select>
             </div>
             <div class="field">
@@ -344,7 +351,7 @@
         if (r.sleeving) options.push("Negative cutting and sleeving (+$1)");
         if (r.expired === "3to9") options.push("Expired film 3–9 years (+$2)");
         if (r.expired === "10plus") options.push("Expired film 10+ years (+$5)");
-        return `Roll ${i + 1}: ${labelFormat(r.format)}\nOptions: ${options.join(", ")}\nRoll estimate: ${money(rollPrice(r))}`;
+        return `Roll ${i + 1}: ${labelFormat(r.format)} (${r.filmType})\nOptions: ${options.join(", ")}\nRoll estimate: ${money(rollPrice(r))}`;
       });
       const customerName = document.getElementById("customer-name").value.trim();
       const customerEmail = document.getElementById("customer-email").value.trim();
