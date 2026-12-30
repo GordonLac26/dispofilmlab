@@ -65,6 +65,14 @@
     .negative-scan-options input{width:100%;border:1px solid #c6c2b7;background:#f7f5ef;padding:13px 12px;border-radius:0;color:var(--ink);font:12px var(--mono);min-height:45px}
     @media(max-width:600px){.extra-service{padding:20px}.extra-service-head{flex-direction:column}.service-toggle{white-space:normal}}
 
+    .digital-print-options{margin-top:22px;padding-top:20px;border-top:1px solid #d1cdc2}
+    .digital-print-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    .digital-print-item{border:1px solid #d1cdc2;padding:15px;min-width:0}
+    .digital-print-item h3{font-size:15px;margin:0 0 5px}
+    .digital-print-item p{font:9px/1.6 var(--mono);color:#777b72;margin:0 0 12px}
+    .digital-print-item label{display:block;font:10px var(--mono);text-transform:uppercase;letter-spacing:.6px;color:#656b63;margin-bottom:7px}
+    .digital-print-item input{width:100%;border:1px solid #c6c2b7;background:#f7f5ef;padding:11px 12px;border-radius:0;color:var(--ink);font:12px var(--mono);min-height:42px}
+    @media(max-width:600px){.digital-print-grid{grid-template-columns:1fr}}
     .summary-card{padding:25px;position:sticky;top:20px}
     .summary-card h2{font-size:22px;letter-spacing:-1px;margin:0 0 20px}
     .summary-line{display:flex;justify-content:space-between;gap:15px;padding:11px 0;border-bottom:1px solid #d1cdc2;font:10px var(--mono);color:#626760}
@@ -153,6 +161,39 @@
         </section>
 
 
+        <section class="extra-service" aria-labelledby="digital-print-title">
+          <div class="extra-service-head">
+            <div>
+              <p class="eyebrow"><span></span> Optional service</p>
+              <h2 id="digital-print-title">Print from digital files</h2>
+              <p>Already have digital photos? Enter how many prints you'd like in each size. Quantity discounts are applied automatically.</p>
+            </div>
+          </div>
+          <div class="digital-print-options">
+            <div class="digital-print-grid">
+              <div class="digital-print-item">
+                <h3>4 × 6 prints</h3>
+                <p>$0.50 each · $0.35 each at 50+</p>
+                <label for="digital-prints-4x6">Quantity</label>
+                <input id="digital-prints-4x6" type="number" min="0" step="1" value="0" inputmode="numeric" />
+              </div>
+              <div class="digital-print-item">
+                <h3>5 × 7 prints</h3>
+                <p>$2.00 each · $1.50 each at 25+</p>
+                <label for="digital-prints-5x7">Quantity</label>
+                <input id="digital-prints-5x7" type="number" min="0" step="1" value="0" inputmode="numeric" />
+              </div>
+              <div class="digital-print-item">
+                <h3>8.5 × 11 prints</h3>
+                <p>$8.00 each · $5.00 each at 5+</p>
+                <label for="digital-prints-8x11">Quantity</label>
+                <input id="digital-prints-8x11" type="number" min="0" step="1" value="0" inputmode="numeric" />
+              </div>
+            </div>
+            <p class="field-note">Please provide your digital files when arranging your order. Prices are in CAD.</p>
+          </div>
+        </section>
+
         <section class="customer-info" aria-labelledby="customer-info-title">
           <div class="customer-info-head">
         <h2 id="customer-info-title">Your contact details</h2>
@@ -225,6 +266,7 @@
     const NEGATIVE_SCAN_UNCUT_RATE = 0.35;
     const NEGATIVE_SCAN_CUT_RATE = 0.60;
     const negativeScanning = { enabled: false, condition: "uncut", frames: "" };
+    const digitalPrints = { "4x6": 0, "5x7": 0, "8x11": 0 };
     const PRINT_24_PRICE = 10;
     const PRINT_36_PRICE = 12;
     const rolls = [];
@@ -328,10 +370,26 @@
       const lines = document.getElementById("summary-lines");
       const rollTotal = rolls.reduce((sum, roll) => sum + rollPrice(roll), 0);
       const scanTotal = negativeScanPrice();
-      const total = rollTotal + scanTotal;
+      const printTotal = digitalPrintTotal();
+      const total = rollTotal + scanTotal + printTotal;
       lines.innerHTML = rolls.map((r, i) => `<div class="summary-line"><span>Roll ${i + 1} · ${labelFormat(r.format)}</span><strong>${money(rollPrice(r))}</strong></div>`).join("") +
-        (negativeScanning.enabled && Number(negativeScanning.frames) > 0 ? `<div class="summary-line"><span>Already-developed negative scanning · ${negativeScanning.frames} frames</span><strong>${money(scanTotal)}</strong></div>` : "");
+        (negativeScanning.enabled && Number(negativeScanning.frames) > 0 ? `<div class="summary-line"><span>Already-developed negative scanning · ${negativeScanning.frames} frames</span><strong>${money(scanTotal)}</strong></div>` : "") +
+        digitalPrintSummaryLines();
       document.getElementById("summary-total").textContent = money(total);
+    }
+    function digitalPrintUnitPrice(size, quantity) {
+      if (size === "4x6") return quantity >= 50 ? 0.35 : 0.50;
+      if (size === "5x7") return quantity >= 25 ? 1.50 : 2.00;
+      return quantity >= 5 ? 5.00 : 8.00;
+    }
+    function digitalPrintTotal() {
+      return Object.entries(digitalPrints).reduce((sum, [size, quantity]) =>
+        sum + quantity * digitalPrintUnitPrice(size, quantity), 0);
+    }
+    function digitalPrintSummaryLines() {
+      const labels = { "4x6": "4 × 6 digital prints", "5x7": "5 × 7 digital prints", "8x11": "8.5 × 11 digital prints" };
+      return Object.entries(digitalPrints).filter(([, quantity]) => quantity > 0).map(([size, quantity]) =>
+        `<div class="summary-line"><span>${labels[size]} · ${quantity} copies</span><strong>${money(quantity * digitalPrintUnitPrice(size, quantity))}</strong></div>`).join("");
     }
     function negativeScanRate() {
       return negativeScanning.condition === "cut" ? NEGATIVE_SCAN_CUT_RATE : NEGATIVE_SCAN_UNCUT_RATE;
@@ -341,7 +399,7 @@
         ? Number(negativeScanning.frames) * negativeScanRate() : 0;
     }
     function buildMessage() {
-      const total = rolls.reduce((sum, roll) => sum + rollPrice(roll), 0) + negativeScanPrice();
+      const total = rolls.reduce((sum, roll) => sum + rollPrice(roll), 0) + negativeScanPrice() + digitalPrintTotal();
       const lines = rolls.map((r, i) => {
         const options = ["JPEG scans" + (r.tiff ? " + TIFF files (+$3)" : "")];
         if (r.prints === "24") options.push(r.format === "disposable" ? "Disposable print set (+$10)" : "24-frame print set (+$10)");
@@ -361,6 +419,13 @@
         const conditionLabel = negativeScanning.condition === "cut" ? "Cut or sleeved negatives" : "Uncut negatives";
         lines.push(`Already-developed negative scanning: ${conditionLabel}, ${negativeScanning.frames} frames at ${money(negativeScanRate())}/frame — ${money(negativeScanPrice())}`);
       }
+      const printLabels = { "4x6": "4 × 6", "5x7": "5 × 7", "8x11": "8.5 × 11" };
+      Object.entries(digitalPrints).forEach(([size, quantity]) => {
+        if (quantity > 0) {
+          const unit = digitalPrintUnitPrice(size, quantity);
+          lines.push(`Print from digital files: ${printLabels[size]} — ${quantity} prints at ${money(unit)} each = ${money(quantity * unit)}`);
+        }
+      });
       return "Hi dispofilmlab! I'd like to place a film service order.\n\n" +
         "Customer details\nName: " + customerName + "\nEmail: " + customerEmail +
         "\nPhone: " + customerPhone + "\nPreferred payment: " + paymentMethod +
@@ -382,6 +447,16 @@
       negativeScanning.frames = event.target.value;
       event.target.setCustomValidity("");
       renderSummary();
+    });
+
+    ["4x6", "5x7", "8x11"].forEach(size => {
+      const input = document.getElementById("digital-prints-" + size);
+      input.addEventListener("input", event => {
+        const value = Math.max(0, Math.floor(Number(event.target.value) || 0));
+        digitalPrints[size] = value;
+        if (String(value) !== event.target.value) event.target.value = value;
+        renderSummary();
+      });
     });
 
     document.getElementById("add-roll").addEventListener("click", newRoll);
