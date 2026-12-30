@@ -183,8 +183,9 @@
               <h2 id="digital-print-title">Print from digital files</h2>
               <p>Already have digital photos? Enter how many prints you'd like in each size. Quantity discounts are applied automatically.</p>
             </div>
+            <label class="service-toggle"><input id="add-digital-prints" type="checkbox" /> <span>Add prints</span></label>
           </div>
-          <div class="digital-print-options">
+          <div id="digital-print-options" class="digital-print-options" hidden>
             <div class="digital-print-grid">
               <div class="digital-print-item">
                 <h3>4 × 6 prints</h3>
@@ -496,6 +497,18 @@
     document.getElementById("negative-frames").addEventListener("input", event => {
       negativeScanning.frames = event.target.value;
       event.target.setCustomValidity("");
+      renderSummary();
+    });
+
+    document.getElementById("add-digital-prints").addEventListener("change", event => {
+      const enabled = event.target.checked;
+      document.getElementById("digital-print-options").hidden = !enabled;
+      if (!enabled) {
+        Object.keys(digitalPrints).forEach(size => {
+          digitalPrints[size] = 0;
+          document.getElementById("digital-prints-" + size).value = 0;
+        });
+      }
       renderSummary();
     });
 
