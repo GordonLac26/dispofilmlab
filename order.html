@@ -95,6 +95,21 @@
     .order-help h3{font-size:16px;margin:0 0 8px}.order-help p{font-size:11px;line-height:1.7;color:#626760;margin:0}
     @media(max-width:900px){.builder{grid-template-columns:1fr}.summary-card{position:static}.order-heading{align-items:flex-start;flex-direction:column;gap:10px}.product-intro{grid-template-columns:1fr 1fr}}
     @media(max-width:600px){.customer-fields{grid-template-columns:1fr}.customer-field.full{grid-column:auto}.customer-info{padding:20px}.customer-info-head{align-items:flex-start;flex-direction:column;gap:6px}.order-page{padding:48px 20px 75px}.order-heading h1{font-size:53px;letter-spacing:-3px}.product-intro{grid-template-columns:1fr}.product-photo{min-height:210px}.product-details{padding:25px}.roll-card{padding:19px}.field-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.roll-top{align-items:flex-start}.summary-card{padding:20px}}
+
+    .order-faq{margin-top:90px;padding:65px 7%;background:#e9e5dc}
+    .order-faq-heading{max-width:900px;margin:0 auto 35px}
+    .order-faq-heading h2{font-size:clamp(38px,5vw,58px);letter-spacing:-3px;margin:12px 0}
+    .order-faq-heading h2 em{font-family:Georgia,serif;font-weight:400;color:var(--red)}
+    .order-faq-heading>p:last-child{font-size:13px;line-height:1.7;color:#626760}
+    .order-faq .faq-list{max-width:900px;margin:0 auto;border-top:1px solid #c6c2b7}
+    .order-faq .faq-item{border-bottom:1px solid #c6c2b7}
+    .order-faq .faq-item summary{list-style:none;position:relative;padding:23px 48px 23px 0;font-size:16px;font-weight:700;cursor:pointer}
+    .order-faq .faq-item summary::-webkit-details-marker{display:none}
+    .order-faq .faq-item summary:after{content:"+";position:absolute;right:8px;top:50%;transform:translateY(-50%);font:22px var(--mono);color:var(--red)}
+    .order-faq .faq-item[open] summary:after{content:"−"}
+    .order-faq .faq-item p{max-width:760px;margin:0;padding:0 48px 24px 0;color:#626760;font-size:13px;line-height:1.8}
+    @media(max-width:600px){.order-faq{margin-top:65px;padding:48px 20px}.order-faq .faq-item summary{font-size:14px;padding:20px 38px 20px 0}.order-faq .faq-item p{font-size:12px;padding-right:10px}}
+
   </style>
 </head>
 <body>
@@ -248,6 +263,41 @@
     </section>
 
 
+
+
+    <section class="order-faq" id="order-faq" aria-labelledby="order-faq-title">
+      <div class="order-faq-heading">
+        <p class="eyebrow"><span></span> Need a hand?</p>
+        <h2 id="order-faq-title">Order <em>FAQs.</em></h2>
+        <p>Quick answers to common questions about placing an order.</p>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>How do I submit my order?</summary>
+          <p>Build your order above, fill in your contact details, and select Email Order or Text Order. Your selected film, services, and contact information will be included in the message. Send it to us to get your order started.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Do I need to pay when I place my order?</summary>
+          <p>No payment is collected through this page. Choose your preferred payment method, then arrange payment when you drop off your film.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can I add multiple rolls to one order?</summary>
+          <p>Yes. Select “Add another roll” to include as many rolls as you need. You can choose a different format, film type, and options for each roll.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can I order prints from my own digital photos?</summary>
+          <p>Yes. Enter the quantities you would like in the “Print from digital files” section. Please provide your digital files when arranging your order.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Is the estimated total final?</summary>
+          <p>The total is an estimate based on the options and quantities selected. We’ll confirm the final price if anything about the film or requested services differs from the selections.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What if I have a special request?</summary>
+          <p>Include your request in the additional information field in the generated order message before sending it to us.</p>
+        </details>
+      </div>
+    </section>
 
   </main>
 
